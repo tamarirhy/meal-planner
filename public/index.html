@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Meal Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Weekly Meal Planner</h1>
+      <p>Drag meals into your week, then submit to get one grocery list with the exact amount of each item for every recipe. Your week is saved.</p>
+    </div>
+    <div class="people" role="group" aria-label="Number of people">
+      <span>Cooking for</span>
+      <div class="step">
+        <button type="button" id="less" aria-label="Fewer people">−</button>
+        <output id="people">2</output>
+        <button type="button" id="more" aria-label="More people">+</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="panel library" aria-label="Meal library">
+      <h2>Meals</h2>
+      <div class="tabs" id="tabs"></div>
+      <p class="hint">Drag a meal to a slot. On a phone, tap a meal, then tap a slot.</p>
+      <div class="meals" id="meals"></div>
+    </aside>
+
+    <section class="panel week" aria-label="Week plan">
+      <div class="bar">
+        <h2>Your week</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="week" class="week"></div>
+      <div class="bar">
+        <button type="button" class="btn" id="clear">Clear week</button>
+        <button type="button" class="btn primary" id="submit">Submit and get grocery list</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel" id="groceries" hidden aria-live="polite">
+    <div class="gtop">
+      <h2>Grocery list</h2>
+      <div class="btns">
+        <div class="seg" role="group" aria-label="List view">
+          <button type="button" id="v-recipe" aria-pressed="true">By recipe</button>
+          <button type="button" id="v-all" aria-pressed="false">All together</button>
+        </div>
+        <button type="button" class="btn" id="copy">Copy list</button>
+      </div>
+    </div>
+    <p class="hint" id="gnote"></p>
+    <div class="groups" id="groups"></div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
