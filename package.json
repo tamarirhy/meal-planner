@@ -1,0 +1,19 @@
+{
+  "name": "meal-planner",
+  "version": "1.0.0",
+  "description": "Plan a week of breakfast, lunch and dinner, then get a grocery list with the amount of each ingredient per recipe.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}
