@@ -29,6 +29,7 @@
   <main>
     <aside class="panel library" aria-label="Meal library">
       <h2>Meals</h2>
+      <button type="button" class="btn" id="add-recipe">+ Add a recipe</button>
       <div class="tabs" id="tabs"></div>
       <p class="hint">Drag a meal to a slot. On a phone, tap a meal, then tap a slot.</p>
       <div class="meals" id="meals"></div>
@@ -62,6 +63,55 @@
     <div class="groups" id="groups"></div>
   </section>
 </div>
+<dialog id="recipe-dialog" aria-labelledby="r-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="r-title">Add a recipe</h2>
+      <button type="button" class="x-close" id="r-close" aria-label="Close">×</button>
+    </div>
+
+    <div id="r-step1">
+      <div class="seg" role="group" aria-label="How to add">
+        <button type="button" id="m-link" aria-pressed="true">Paste a link</button>
+        <button type="button" id="m-text" aria-pressed="false">Paste ingredients</button>
+      </div>
+      <div class="field" id="r-link">
+        <label for="r-url">Recipe link</label>
+        <input id="r-url" type="url" placeholder="https://www.example.com/best-pasta-recipe" autocomplete="off">
+        <p class="hint">Works with most recipe websites. TikTok and Instagram links do not include the recipe, so copy the ingredients from the caption and use "Paste ingredients".</p>
+      </div>
+      <div class="field" id="r-paste" hidden>
+        <label for="r-text">Ingredients or the whole recipe</label>
+        <textarea id="r-text" rows="9" placeholder="2 cups rice&#10;1 lb chicken breast&#10;3 cloves garlic&#10;2 tbsp soy sauce"></textarea>
+        <p class="hint">One ingredient per line. If you paste the whole recipe, the steps are ignored.</p>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn primary" id="r-read">Read recipe</button>
+      </div>
+    </div>
+
+    <div id="r-step2" hidden>
+      <p class="hint" id="r-note"></p>
+      <div class="rgrid">
+        <div class="field wide"><label for="r-name">Recipe name</label><input id="r-name" type="text" maxlength="80"></div>
+        <div class="field"><label for="r-type">Meal</label>
+          <select id="r-type"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></div>
+        <div class="field"><label for="r-min">Minutes</label><input id="r-min" type="number" min="0" max="600" step="1"></div>
+        <div class="field"><label for="r-serv">Serves</label><input id="r-serv" type="number" min="1" max="50" step="1"></div>
+      </div>
+      <h3>Ingredients</h3>
+      <p class="hint">Amounts are for the number of servings above. Fix anything that looks wrong.</p>
+      <div id="r-rows" class="rows"></div>
+      <button type="button" class="btn" id="r-addrow">+ Add ingredient</button>
+      <div class="dlg-actions">
+        <button type="button" class="btn" id="r-back">Back</button>
+        <button type="button" class="btn primary" id="r-save">Save recipe</button>
+      </div>
+    </div>
+
+    <p class="error" id="r-error" role="alert"></p>
+  </div>
+</dialog>
 <div class="toast" id="toast" hidden></div>
 
 <script src="app.js"></script>
