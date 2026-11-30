@@ -100,7 +100,7 @@
     $('gnote').textContent = 'Amounts are totals for ' + result.people + ' ' + (result.people === 1 ? 'person' : 'people') + ', multiplied by how many times each recipe appears in your week. Saved.';
     if (!result.byRecipe.length) { $('groups').innerHTML = '<p class="empty">Add a meal to your week to build a list.</p>'; return; }
     $('groups').innerHTML = view === 'recipe'
-      ? result.byRecipe.map(function (r) { return groupHtml(r.name, 'x' + r.count + (r.count === 1 ? ' meal' : ' meals'), r.items); }).join('')
+      ? result.byRecipe.map(function (r) { return groupHtml(r.name, r.count + (r.count === 1 ? ' meal' : ' meals') + ' for ' + result.people, r.items); }).join('')
       : result.combined.map(function (g) { return groupHtml(g.aisle, g.items.length + ' items', g.items); }).join('');
   }
   function listText() {
