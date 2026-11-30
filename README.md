@@ -13,6 +13,9 @@ of each ingredient per recipe, or combined and grouped by store aisle.
 | Opens the page | `GET /api/meals`, `GET /api/plan/:clientId` | Reads meals + ingredients, and this browser's saved week | reads `meals`, `ingredients`, `plans` |
 | Drags meals into slots, presses Submit | `POST /api/plan` `{ clientId, people, slots }` | Validates, loads the meals used, saves the week, builds the list in `grocery.js` | reads `meals`, `ingredients`; writes `plans` |
 | Switches "By recipe" / "All together" | none | Nothing. Both views came back in the same response | none |
+| Pastes a recipe link or ingredients | `POST /api/recipes/parse` `{ url }` or `{ text }` | Fetches the page and reads its recipe data (links), or parses each line (text). Returns a draft. Saves nothing | none |
+| Fixes the draft and presses Save recipe | `POST /api/recipes` | Validates, scales amounts to 2 servings, saves the recipe and its ingredients | writes `meals`, `ingredients` |
+| Removes one of their recipes | `DELETE /api/recipes/:id` | Deletes it if it belongs to that browser | deletes from `meals` (ingredients cascade) |
 
 ## Run locally
 
@@ -39,9 +42,23 @@ Open http://localhost:3000. Run the unit tests with `npm test`.
 ## Files
 
 - `server.js`: routes, validation, database calls
+- `parser.js`: reads ingredient lines ("1 1/2 cups flour") and recipe web pages. Pure functions, tested in `test/parser.test.js`
+- `fetcher.js`: downloads a recipe page safely (blocks private addresses, limits redirects, size and time)
 - `grocery.js`: the grocery math (scaling, adding across recipes, rounding). Pure functions, covered by `test/grocery.test.js`
 - `public/`: the page (`index.html`, `style.css`, `app.js`)
 - `supabase/schema.sql`, `supabase/seed.sql`: tables and 13 sample meals
+
+## Adding your own recipes
+
+Click **+ Add a recipe**, paste a link or the ingredients, and check what the app understood.
+Fix any amount, unit or aisle, set the number of servings, and save. The recipe then shows up
+in the meal library (marked "yours") and can be dragged into the week like any other meal.
+
+- **Links** work when the site publishes standard recipe data, which most recipe sites do.
+- **TikTok and Instagram links** do not contain the recipe. Copy the ingredients from the caption and use "Paste ingredients".
+- Amounts are stored for 2 people, so a recipe for 4 is halved when it is saved.
+- Recipes are private to the browser that added them (up to 50 per browser).
+- If you set up the database before this feature existed, run `supabase/migration-custom-recipes.sql` once in the Supabase SQL editor.
 
 ## Notes
 
